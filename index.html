@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Starter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #1d1d1f;
+            background: #fbfbfd;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px;
+            height: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: 0.011em;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #1d1d1f;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            background: #000;
+            color: #f5f5f7;
+            text-align: center;
+            padding: 60px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(120, 119, 198, 0.3), transparent 50%);
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.07143;
+            font-weight: 600;
+            letter-spacing: -0.005em;
+            margin-bottom: 8px;
+            animation: fadeIn 1s ease;
+        }
+
+        .hero p {
+            font-size: 28px;
+            line-height: 1.14286;
+            font-weight: 400;
+            letter-spacing: 0.007em;
+            color: #a1a1a6;
+            margin-bottom: 24px;
+            animation: fadeIn 1s ease 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            animation: fadeIn 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            font-size: 17px;
+            border-radius: 980px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-weight: 400;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #0071e3;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0077ed;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #2997ff;
+            border: 1px solid #2997ff;
+        }
+
+        .btn-secondary:hover {
+            background: #2997ff;
+            color: #fff;
+        }
+
+        section {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 100px 22px;
+        }
+
+        h2 {
+            font-size: 48px;
+            line-height: 1.08349;
+            font-weight: 600;
+            letter-spacing: -0.003em;
+            color: #1d1d1f;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 24px;
+            line-height: 1.16667;
+            font-weight: 400;
+            letter-spacing: 0.009em;
+            color: #86868b;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .about-text {
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+            color: #1d1d1f;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 80px;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .step h3 {
+            font-size: 24px;
+            line-height: 1.16667;
+            font-weight: 600;
+            letter-spacing: 0.009em;
+            color: #1d1d1f;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #86868b;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-item {
+            background: #fff;
+            padding: 32px;
+            border-radius: 18px;
+            font-size: 19px;
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            color: #1d1d1f;
+            border: 1px solid #d2d2d7;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: #86868b;
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .benefits {
+            background: #000;
+            color: #f5f5f7;
+            border-radius: 18px;
+            padding: 80px 60px;
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .benefits h3 {
+            font-size: 40px;
+            line-height: 1.1;
+            font-weight: 600;
+            letter-spacing: 0em;
+            margin-bottom: 48px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            text-align: left;
+            font-size: 21px;
+            line-height: 1.381;
+            font-weight: 400;
+            letter-spacing: 0.011em;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .benefit-item::before {
+            content: "✓";
+            color: #06c;
+            font-size: 28px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 120px 22px;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .cta-section .section-subtitle {
+            margin-bottom: 40px;
+        }
+
+        /* Contact Page Styles */
+        .contact-container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 100px 22px;
+        }
+
+        .contact-hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .contact-hero h1 {
+            font-size: 56px;
+            line-height: 1.07143;
+            font-weight: 600;
+            letter-spacing: -0.005em;
+            color: #1d1d1f;
+            margin-bottom: 16px;
+        }
+
+        .contact-hero p {
+            font-size: 24px;
+            line-height: 1.16667;
+            color: #86868b;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .contact-card {
+            background: #fff;
+            border: 1px solid #d2d2d7;
+            border-radius: 18px;
+            padding: 48px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-color: #0071e3;
+        }
+
+        .contact-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .contact-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 12px;
+        }
+
+        .contact-card p {
+            font-size: 17px;
+            color: #86868b;
+            margin-bottom: 20px;
+        }
+
+        .contact-link {
+            display: inline-block;
+            font-size: 17px;
+            color: #0071e3;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: #0077ed;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #0071e3;
+            text-decoration: none;
+            font-size: 17px;
+            margin-bottom: 40px;
+            transition: gap 0.3s;
+        }
+
+        .back-btn:hover {
+            gap: 12px;
+        }
+
+        footer {
+            background: #f5f5f7;
+            padding: 60px 0 30px;
+            border-top: 1px solid #d2d2d7;
+        }
+
+        .footer-content {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 22px;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 17px;
+            line-height: 1.47059;
+            font-weight: 600;
+            letter-spacing: -0.022em;
+            color: #1d1d1f;
+            margin-bottom: 12px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            line-height: 1.33337;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: #86868b;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 12px;
+            line-height: 1.33337;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: #424245;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #1d1d1f;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1, .contact-hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 21px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .section-subtitle {
+                font-size: 19px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .services-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" onclick="showPage('home')">Business Starter</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')">Overview</a></li>
+                <li><a onclick="scrollToSection('how-it-works')">How it works</a></li>
+                <li><a onclick="scrollToSection('services')">Services</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Your business.<br>Ready to run.</h1>
+                <p>We handle everything. You start earning from day one.</p>
+                <div class="cta-container">
+                    <a onclick="scrollToSection('services')" class="btn btn-primary">Get started</a>
+                    <a onclick="scrollToSection('how-it-works')" class="btn btn-secondary">Learn more</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="overview">
+            <h2>Built for busy people</h2>
+            <p class="section-subtitle">Making business ownership simple</p>
+            <p class="about-text">Business Starter helps time-crunched professionals launch fully operational businesses in just weeks. We handle everything from registration and licensing to supplier sourcing, branding, and staff setup.</p>
+        </section>
+
+        <section id="how-it-works">
+            <h2>How it works</h2>
+            <p class="section-subtitle">Three simple steps to your new business</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Tell us your goals</h3>
+                    <p>Choose your business type and budget. We'll help you find the perfect opportunity.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>We build it</h3>
+                    <p>Sit back while we handle paperwork, suppliers, branding, and operational setup.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>You take over</h3>
+                    <p>Receive a ready-to-run business with full training and ongoing support.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>Everything included</h2>
+            <p class="section-subtitle">All you need to launch successfully</p>
+            <div class="services-grid">
+                <div class="service-item">Business idea and model selection</div>
+                <div class="service-item">Registration and legal setup</div>
+                <div class="service-item">Supplier and inventory setup</div>
+                <div class="service-item">Branding and logo creation</div>
+                <div class="service-item">Staff hiring and training</div>
+                <div class="service-item">Complete operational guide</div>
+            </div>
+
+            <div class="benefits">
+                <h3>Why choose Business Starter</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-item">Save 100+ hours of setup time</div>
+                    <div class="benefit-item">Avoid costly beginner mistakes</div>
+                    <div class="benefit-item">Fully legal and ready to run</div>
+                    <div class="benefit-item">Start earning faster</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="cta-section">
+            <h2>Ready to start?</h2>
+            <p class="section-subtitle">Let's turn your business dreams into reality</p>
+            <div class="cta-container">
+                <a onclick="showPage('contact')" class="btn btn-primary">Book consultation</a>
+                <a onclick="showPage('contact')" class="btn btn-secondary">Call our experts</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page">
+        <div class="contact-container">
+            <a onclick="showPage('home')" class="back-btn">← Back to Home</a>
+            
+            <div class="contact-hero">
+                <h1>Get in touch</h1>
+                <p>We're here to help you start your business journey</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Phone</h3>
+                    <p>Call us for immediate assistance</p>
+                    <a href="tel:+91 90221 20625" class="contact-link">+91 90221 20625</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>Send us your questions anytime</p>
+                    <a href="2024010900__@mitaoe.ac.in" class="contact-link">info@businessstarter.com</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with us professionally</p>
+                    <a href="https://linkedin.com/company/businessstarter" target="_blank" class="contact-link">Follow us on LinkedIn</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📺</div>
+                    <h3>YouTube</h3>
+                    <p>Watch our success stories</p>
+                    <a href="https://youtube.com/@businessstarter" target="_blank" class="contact-link">Visit our channel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Business Starter</div>
+            <p class="footer-text">Making business ownership simple for busy people.</p>
+            <p class="footer-text">Copyright © 2025 Business Starter. All rights reserved.</p>
+            <div class="footer-links">
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('contact')">Contact Us</a>
+                <a href="#" onclick="alert('Privacy Policy coming soon!')">Privacy Policy</a>
+                <a href="#" onclick="alert('Terms of Service coming soon!')">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToSection(sectionId) {
+            // First make sure we're on the home page
+            showPage('home');
+            
+            // Wait a bit for the page to show, then scroll
+            setTimeout(() => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>
